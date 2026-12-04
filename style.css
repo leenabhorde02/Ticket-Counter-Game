@@ -1,0 +1,106 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #ffe9b5);
+    text-align: center;
+    color: #29234d;
+}
+
+h1 {
+    background: #ff852e;
+    color: white;
+    padding: 25px;
+    margin: 0;
+    font-size: 35px;
+}
+
+h2 {
+    color: #7846c8;
+}
+
+h3 {
+    font-size: 25px;
+}
+
+button {
+    background: #8054d9;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff852e;
+}
+
+p {
+    font-size: 18px;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 25px;
+    flex-wrap: wrap;
+}
+
+.box {
+    background: white;
+    padding: 10px 25px;
+    border: 3px solid #29234d;
+    border-radius: 15px;
+    min-width: 110px;
+}
+
+.game {
+    max-width: 750px;
+    margin: auto;
+    padding: 20px;
+}
+
+.ticket-shop {
+    background: #fff8df;
+    border: 4px solid #29234d;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.customers {
+    font-size: 55px;
+    background: #ffe0eb;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.question-box {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 15px;
+}
+
+.answer {
+    display: block;
+    width: 90%;
+    margin: 10px auto;
+    background: #d9c9ff;
+    color: #29234d;
+}
+
+.anger {
+    background: #ddd;
+    height: 18px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.anger-fill {
+    background: #ff526f;
+    width: 30%;
+    height: 100%;
+}

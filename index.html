@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ticket Counter Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+
+
+    <h1>🎟️ TICKET COUNTER</h1>
+    <h2>ANSWER TO SELL!</h2>
+
+    <div class="scoreboard">
+        <div class="box">
+            ❤️ Lives
+            <h2 id="lives">3</h2>
+        </div>
+
+        <div class="box">
+            ⭐ Score
+            <h2 id="score">0</h2>
+        </div>
+
+        <div class="box">
+            🎫 Tickets Sold
+            <h2 id="tickets">0</h2>
+        </div>
+    </div>
+
+    <div class="game">
+
+        <div class="ticket-shop">
+            <h2>🎪 Ticket Counter</h2>
+            <h3>Welcome Customers!</h3>
+
+            
+            
+            </div>
+            <div class="customers" id="customers">
+            👩‍🦰 🧑‍🦱 👨‍🦳 👩‍🦱
+            </div>
+
+            <h3>Customer Queue</h3>
+            <p id="queueInfo">Front → Customer 1 → Customer 2 → Rear</p>
+            <button onclick="addCustomer()">➕ Add Customer (Enqueue)</button>
+
+            <div class="question-box">
+    <h3>🧠 Customer's Question</h3>
+
+    <p id="question">Which data structure follows FIFO?</p>
+
+    <button class="answer" onclick="checkAnswer(0)" id="a0">A. Stack</button>
+
+    <button class="answer" onclick="checkAnswer(1)" id="a1">B. Queue</button>
+
+    <button class="answer" onclick="checkAnswer(2)" id="a2">C. Tree</button>
+
+    <h3 id="message">Answer the question!</h3>
+    <h3>😠 Customer Anger</h3>
+
+<div class="anger">
+    <div class="anger-fill"></div>
+</div>
+
+<p>Wrong answers increase customer anger!</p>
+
+    <button onclick="startGame()">Start / Restart Game</button>
+</div>
+
+        </div>
+
+    </div class="question-bank">
+    <h2>📚 Question Bank Management</h2>
+
+    <input type="text" id="newQuestion"
+        placeholder="Enter question">
+
+    <input type="text" id="optionA"
+        placeholder="Option A">
+
+    <input type="text" id="optionB"
+        placeholder="Option B">
+
+    <input type="text" id="optionC"
+        placeholder="Option C">
+
+    <select id="correctAnswer">
+        <option value="0">Correct Answer: A</option>
+        <option value="1">Correct Answer: B</option>
+        <option value="2">Correct Answer: C</option>
+    </select>
+
+    <button onclick="addQuestion()">Add Question</button>
+
+    <h3>All Questions</h3>
+    <div id="questionList"></div>
+</div>
+    <script>
+
+    
+// Queue implementation using Array
+let customers = ["Customer 1", "Customer 2", "Customer 3", "Customer 4"];
+
+let lives = 3;
+let score = 0;
+let tickets = 0;
+let anger = 0;
+
+let questions = [
+    {
+        question: "Which data structure follows FIFO?",
+        options: ["Stack", "Queue", "Tree"],
+        answer: 1
+    },
+    {
+        question: "Which data structure follows LIFO?",
+        options: ["Queue", "Stack", "Array"],
+        answer: 1
+    },
+    {
+        question: "Which operation adds an element to a queue?",
+        options: ["Enqueue", "Dequeue", "Pop"],
+        answer: 0
+    },
+    {
+        question: "Which operation removes the front element?",
+        options: ["Push", "Dequeue", "Enqueue"],
+        answer: 1
+    }
+];
+
+let current = 0;
+let gameStarted = false;
+
+function startGame() {
+    customers = ["Customer 1", "Customer 2", "Customer 3", "Customer 4"];
+    lives = 3;
+    score = 0;
+    tickets = 0;
+    anger = 0;
+    current = 0;
+    document.querySelector(".anger-fill").style.width = "0%";
+    gameStarted = true;
+
+    showStats();
+    showCustomer();
+    showQuestion();
+}
+
+function showStats() {
+    document.getElementById("lives").innerText = lives;
+    document.getElementById("score").innerText = score;
+    document.getElementById("tickets").innerText = tickets;
+}
+
+function showCustomer() {
+    document.getElementById("customers").innerText =
+        customers.length > 0
+        ? "👩‍🦰 ".repeat(customers.length)
+        : "No customers waiting";
+
+    let queueText = customers.length > 0
+        ? "Front → " + customers.join(" → ") + " → Rear"
+        : "Queue is Empty!";
+
+    document.getElementById("queueInfo").innerText = queueText;
+}
+
+
+function showQuestion() {
+    if (customers.length === 0) {
+        document.getElementById("question").innerText =
+            "🏆 YOU WIN! All tickets sold!";
+        document.getElementById("message").innerText =
+            "Final Score: " + score;
+        gameStarted = false;
+        return;
+    }
+
+    let q = questions[current % questions.length];
+
+    document.getElementById("question").innerText = q.question;
+
+    for (let i = 0; i < 3; i++) {
+        document.getElementById("a" + i).innerText =
+            String.fromCharCode(65 + i) + ". " + q.options[i];
+    }
+}
+
+function checkAnswer(choice) {
+    if (!gameStarted) {
+        alert("Please start the game first!");
+        return;
+    }
+
+    let q = questions[current % questions.length];
+
+    if (choice === q.answer) {
+        score += 10;
+        tickets++;
+        customers.shift(); // DEQUEUE
+
+        document.getElementById("message").innerText =
+            "✅ Correct! Ticket sold!";
+
+        anger = 0;
+        current++;
+
+    } else {
+        anger += 25;
+
+        document.getElementById("message").innerText =
+            "❌ Wrong answer! Customer is angry!";
+
+        if (anger >= 100) {
+            customers.shift(); // DEQUEUE
+            lives--;
+            anger = 0;
+            current++;
+
+            document.getElementById("message").innerText =
+                "😠 Customer left! One life lost.";
+        }
+    }
+
+    showStats();
+    showCustomer();
+
+    let fill = document.querySelector(".anger-fill");
+    if (fill) fill.style.width = anger + "%";
+
+    if (lives <= 0) {
+        document.getElementById("question").innerText =
+            "GAME OVER! Try Again.";
+        gameStarted = false;
+        return;
+    }
+
+    showQuestion();
+}
+
+showStats();
+showCustomer();
+function addQuestion() {
+    let question = document.getElementById("newQuestion").value;
+    let a = document.getElementById("optionA").value;
+    let b = document.getElementById("optionB").value;
+    let c = document.getElementById("optionC").value;
+    let answer = Number(document.getElementById("correctAnswer").value);
+
+    if (question === "" || a === "" || b === "" || c === "") {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    questions.push({
+        question: question,
+        options: [a, b, c],
+        answer: answer
+    });
+
+    displayQuestions();
+
+    document.getElementById("newQuestion").value = "";
+    document.getElementById("optionA").value = "";
+    document.getElementById("optionB").value = "";
+    document.getElementById("optionC").value = "";
+
+    alert("Question added successfully!");
+}
+
+
+    
+    
+
+
+function displayQuestions() {
+    let list = document.getElementById("questionList");
+    list.innerHTML = "";
+
+    questions.forEach((q, index) => {
+        list.innerHTML += `
+            <div class="box">
+                <p><b>${index + 1}. ${q.question}</b></p>
+                <p>A. ${q.options[0]}</p>
+                <p>B. ${q.options[1]}</p>
+                <p>C. ${q.options[2]}</p>
+                <button onclick="editQuestion(${index})">Edit</button>
+                <button onclick="deleteQuestion(${index})">Delete</button>
+            </div>
+        `;
+    });
+}
+
+function editQuestion(index) {
+    let q = questions[index];
+
+    let newQ = prompt("Edit question:", q.question);
+    if (newQ === null || newQ.trim() === "") return;
+
+    let a = prompt("Edit Option A:", q.options[0]);
+    if (a === null || a.trim() === "") return;
+
+    let b = prompt("Edit Option B:", q.options[1]);
+    if (b === null || b.trim() === "") return;
+
+    let c = prompt("Edit Option C:", q.options[2]);
+    if (c === null || c.trim() === "") return;
+
+    let answer = prompt("Correct answer? Enter 1, 2 or 3:", q.answer + 1);
+
+    if (!["1", "2", "3"].includes(answer)) {
+        alert("Enter 1, 2 or 3.");
+        return;
+    }
+
+    questions[index] = {
+        question: newQ,
+        options: [a, b, c],
+        answer: Number(answer) - 1
+    };
+
+    displayQuestions();
+    alert("Question updated!");
+}
+
+function deleteQuestion(index) {
+    if (confirm("Are you sure you want to delete this question?")) {
+        questions.splice(index, 1);
+        displayQuestions();
+        alert("Question deleted!");
+    }
+}
+
+displayQuestions();
+function addCustomer() {
+    let newCustomer = "Customer " + (customers.length + 1);
+
+    customers.push(newCustomer); // ENQUEUE
+
+    showCustomer();
+
+    alert(newCustomer + " added to the queue!");
+}
+</script>
+
+
+</body>
+
+    
+
+
+</html>
